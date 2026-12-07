@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">
+  <rect width="390" height="844" fill="#f8fafc" />
+  <rect x="0" y="0" width="390" height="60" fill="#0f172a" />
+  <text x="20" y="40" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Gastos PWA</text>
+  <rect x="20" y="120" width="350" height="660" fill="#ffffff" rx="16" />
+  <text x="40" y="180" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Saldo disponible</text>
+  <text x="40" y="230" font-family="sans-serif" font-size="32" fill="#10b981">$2,000.00 MXN</text>
+  <rect x="40" y="300" width="310" height="8" fill="#e2e8f0" rx="4" />
+  <rect x="40" y="300" width="217" height="8" fill="#10b981" rx="4" />
+  <text x="40" y="340" font-family="sans-serif" font-size="14" fill="#64748b">Presupuesto consumido: 70%</text>
+  <rect x="40" y="400" width="310" height="400" fill="#f1f5f9" rx="12" />
+  <text x="60" y="440" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Movimientos recientes</text>
+  <text x="60" y="490" font-family="sans-serif" font-size="14" fill="#475569">Compra de cuadernos - Gasto</text>
+  <text x="60" y="530" font-family="sans-serif" font-size="14" fill="#10b981">Sueldo - Ingreso</text>
+</svg>

@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "Gestión de Gastos PWA",
   "short_name": "Gastos PWA",
   "description": "Cartera digital personal para registrar ingresos y gastos, trabajar offline y recibir alertas de presupuesto.",
@@ -11,22 +12,36 @@
   "categories": ["finance", "productivity", "utilities"],
   "icons": [
     {
+      "src": "/icon.svg",
+      "sizes": "48x48",
+      "type": "image/svg+xml"
+    },
+    {
       "src": "/icon-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon.svg",
-      "sizes": "48x48",
-      "type": "image/svg+xml"
+      "purpose": "any"
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.svg",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide",
+      "label": "Gestión de Gastos en escritorio"
+    },
+    {
+      "src": "/screenshot-narrow.svg",
+      "sizes": "390x844",
+      "type": "image/svg+xml",
+      "label": "Gestión de Gastos en móvil"
+    }
+  ]
 }
