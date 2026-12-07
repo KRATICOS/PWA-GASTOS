@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Bell, BellOff, RotateCcw } from "lucide-react";
+import { Bell, BellOff, RotateCcw } from "lucide-react";
 import {
   leerEstado,
   agregarMovimiento,
   eliminarMovimiento,
-  configurarPresupuesto,
   calcularResumen,
   estadoInicial,
   type EstadoStorage,
@@ -180,7 +179,7 @@ export default function Home() {
         </button>
       </section>
 
-      <BudgetConfig />
+      <BudgetConfig onConfigurado={() => setEstado(leerEstado())} />
 
       <ResumenCard
         totalIngresos={resumen.totalIngresos}

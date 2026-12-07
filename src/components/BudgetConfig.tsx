@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import { configurarPresupuesto, leerEstado } from "@/lib/storage";
 import { mostrarToast } from "./Toast";
 
-export function BudgetConfig() {
+export function BudgetConfig({
+  onConfigurado,
+}: {
+  onConfigurado?: () => void;
+}) {
   const [limite, setLimite] = useState("");
   const [configurado, setConfigurado] = useState(false);
   const [limiteActual, setLimiteActual] = useState(0);
@@ -34,6 +38,7 @@ export function BudgetConfig() {
     setConfigurado(true);
     setLimiteActual(valor);
     setLimite("");
+    onConfigurado?.();
     mostrarToast({
       tipo: "exito",
       titulo: "Presupuesto configurado",
