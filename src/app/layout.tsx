@@ -61,11 +61,6 @@ export default function RootLayout({
                     .catch((err) => console.error('Error al registrar SW:', err));
                 });
               }
-              if ('Notification' in window && Notification.permission === 'default') {
-                (async () => {
-                  try { await (window as any).solicitarPermiso?.(); } catch {}
-                })();
-              }
             `,
           }}
         />
