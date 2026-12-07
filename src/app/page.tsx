@@ -59,7 +59,11 @@ export default function Home() {
     (datos: { concepto: string; monto: number; tipo: "ingreso" | "gasto"; categoria: string }) => {
       const movimiento = { ...datos, fecha: new Date().toISOString() };
       agregarMovimiento(movimiento);
-      setEstado(leerEstado());
+      // Calcular el resumen con el movimiento ya incluido, para que la
+      // alerta del 80% se dispare en el gasto que realmente cruza el umbral.
+      const nuevoEstado = leerEstado();
+      setEstado(nuevoEstado);
+      const nuevoResumen = calcularResumen(nuevoEstado);
 
       const tipo: ToastTipo = movimiento.tipo === "ingreso" ? "exito" : "alerta";
       mostrarToast({
@@ -68,14 +72,18 @@ export default function Home() {
         descripcion: `${movimiento.concepto} - $${movimiento.monto.toLocaleString("es-MX", { minimumFractionDigits: 2 })}`,
       });
 
-      if (permiso === "granted" && resumen.alcanzaOchenta && movimiento.tipo === "gasto") {
+      if (
+        permiso === "granted" &&
+        movimiento.tipo === "gasto" &&
+        nuevoResumen.alcanzaOchenta
+      ) {
         dispararNotificacionPresupuesto({
           titulo: "Alerta de presupuesto",
-          cuerpo: `Tus gastos han alcanzado el ${resumen.porcentajeConsumido.toFixed(0)}% de tu límite de $${resumen.presupuestoLimite.toLocaleString("es-MX")}.`,
+          cuerpo: `Tus gastos han alcanzado el ${nuevoResumen.porcentajeConsumido.toFixed(0)}% de tu límite de $${nuevoResumen.presupuestoLimite.toLocaleString("es-MX")}.`,
         });
       }
     },
-    [permiso, resumen]
+    [permiso]
   );
 
   const manejarEliminar = useCallback((id: string) => {
