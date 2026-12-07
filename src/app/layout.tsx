@@ -1,19 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toast } from "@/components/Toast";
-import { solicitarPermisoNotificaciones } from "@/lib/notifications";
 
 const inter = Inter({ subsets: ["latin"] });
+
+export const viewport: Viewport = {
+  themeColor: "#0f172a",
+};
 
 export const metadata: Metadata = {
   title: "Gestión de Gastos PWA",
   description:
     "Cartera digital personal para registrar ingresos y gastos, trabajar offline y recibir alertas de presupuesto.",
-  themeColor: "#0f172a",
   icons: [
     { rel: "icon", type: "image/svg+xml", url: "/icon.svg" },
-    { rel: "apple-touch-icon", url: "/icon-192.png" },
+    { rel: "apple-touch-icon", url: "/icon-192.svg" },
   ],
   manifest: "/manifest.json",
   openGraph: {

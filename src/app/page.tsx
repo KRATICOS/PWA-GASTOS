@@ -8,6 +8,8 @@ import {
   eliminarMovimiento,
   configurarPresupuesto,
   calcularResumen,
+  estadoInicial,
+  type EstadoStorage,
   type Movimiento,
 } from "@/lib/storage";
 import {
@@ -26,7 +28,9 @@ import { ResumenCard } from "@/components/ResumenCard";
 import { BudgetConfig } from "@/components/BudgetConfig";
 
 export default function Home() {
-  const [estado, setEstado] = useState(() => leerEstado());
+  // Estado inicial estable (igual en servidor y cliente) para evitar
+  // desajustes de hidratación; los datos reales se cargan tras montar.
+  const [estado, setEstado] = useState<EstadoStorage>(estadoInicial);
   const [permiso, setPermiso] = useState<"default" | "granted" | "denied">(
     "default"
   );

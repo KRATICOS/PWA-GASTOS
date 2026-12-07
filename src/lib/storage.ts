@@ -7,7 +7,7 @@ export type Movimiento = {
   fecha: string; // ISO string
 };
 
-type EstadoStorage = {
+export type EstadoStorage = {
   movimientos: Movimiento[];
   presupuestoLimite: number;
   presupuestoConfigurado: boolean;
@@ -15,7 +15,7 @@ type EstadoStorage = {
 
 const STORAGE_KEY = "pwa_gastos_estado_v1";
 
-const estadoInicial: EstadoStorage = {
+export const estadoInicial: EstadoStorage = {
   movimientos: [],
   presupuestoLimite: 2000,
   presupuestoConfigurado: false,

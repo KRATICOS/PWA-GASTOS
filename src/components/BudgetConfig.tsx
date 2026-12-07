@@ -1,17 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { configurarPresupuesto, leerEstado } from "@/lib/storage";
 import { mostrarToast } from "./Toast";
 
 export function BudgetConfig() {
   const [limite, setLimite] = useState("");
   const [configurado, setConfigurado] = useState(false);
+  const [limiteActual, setLimiteActual] = useState(0);
 
-  const estado = leerEstado();
-  if (estado.presupuestoConfigurado) {
-    setConfigurado(true);
-  }
+  // Leer el presupuesto guardado solo después de montar (evita desajuste
+  // de hidratación entre servidor y cliente).
+  useEffect(() => {
+    const estado = leerEstado();
+    if (estado.presupuestoConfigurado) {
+      setConfigurado(true);
+      setLimiteActual(estado.presupuestoLimite);
+    }
+  }, []);
 
   function manejarSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -26,6 +32,7 @@ export function BudgetConfig() {
     }
     configurarPresupuesto(valor);
     setConfigurado(true);
+    setLimiteActual(valor);
     setLimite("");
     mostrarToast({
       tipo: "exito",
@@ -69,7 +76,7 @@ export function BudgetConfig() {
             Presupuesto activo
           </h3>
           <p className="text-xs text-emerald-600 font-medium">
-            Límite: {estado.presupuestoLimite.toLocaleString("es-MX", {
+            Límite: {limiteActual.toLocaleString("es-MX", {
               style: "currency",
               currency: "MXN",
             })}

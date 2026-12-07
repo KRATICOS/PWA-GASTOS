@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { Wifi, WifiOff, Cloud } from "lucide-react";
 
 export function ConnectionStatus() {
-  const [enLinea, setEnLinea] = useState(
-    typeof navigator !== "undefined" ? navigator.onLine : true
-  );
+  // Inicia en "en línea" para que servidor y cliente coincidan en la
+  // hidratación; el estado real se lee después de montar.
+  const [enLinea, setEnLinea] = useState(true);
 
   useEffect(() => {
+    setEnLinea(navigator.onLine);
     const enLineaHandler = () => setEnLinea(true);
     const fueraDeLineaHandler = () => setEnLinea(false);
 
